@@ -105,6 +105,8 @@ curl --interface wg03 ifconfig.me
 
 ---
 
+## 🚀 Advanced: Policy Routing
+
 To force your WiFi clients (e.g., `192.168.111.0/25`) through the load balancer:
 ```bash
 sudo ip rule add from 192.168.111.0/25 table vpn_balance
