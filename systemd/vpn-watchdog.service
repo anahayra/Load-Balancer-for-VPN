@@ -1,0 +1,13 @@
+[Unit]
+Description=VPN ECMP Health Check Watchdog
+After=network-online.target wg-quick@wg01.service wg-quick@wg03.service
+Wants=network-online.target wg-quick@wg01.service wg-quick@wg03.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/vpn-watchdog.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
