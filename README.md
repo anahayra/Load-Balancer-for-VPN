@@ -105,9 +105,16 @@ curl --interface wg03 ifconfig.me
 
 ---
 
-## 🚀 Advanced: Policy Routing
 To force your WiFi clients (e.g., `192.168.111.0/25`) through the load balancer:
 ```bash
 sudo ip rule add from 192.168.111.0/25 table vpn_balance
 ```
-*(This is already handled automatically by the latest `vpn-watchdog.sh` script).*
+
+### Check for Deletion
+If you delete a rule and want to verify it is gone:
+```bash
+ip rule show | grep "192.168.111.0/25"
+```
+**If it returns no output, the rule is successfully deleted.**
+
+*(Note: Rule management is already handled automatically by the latest `vpn-watchdog.sh` script).*
