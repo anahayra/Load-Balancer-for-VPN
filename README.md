@@ -18,8 +18,10 @@ This setup provides high availability, increased bandwidth for multiple connecti
 ## 📋 Prerequisites
 
 - Ubuntu/Debian based Linux VM.
-- **WireGuard** installed: `sudo apt update && sudo apt install wireguard -y`.
-- Multiple ProtonVPN (or similar) configuration files.
+- **WireGuard**: `sudo apt update && sudo apt install wireguard -y`
+- **iproute2 & curl**: Essential for routing and testing (`sudo apt install iproute2 curl -y`).
+- **iptables-persistent**: To save NAT/Masquerade rules (`sudo apt install iptables-persistent -y`).
+- Multiple VPN configuration files (ProtonVPN, etc.).
 - Basic knowledge of CIDR subnets.
 
 ---
